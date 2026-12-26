@@ -1,0 +1,55 @@
+{
+  "project": {
+    "title": "Beauty & Wellness Data Intelligence Platform",
+    "problem": "Beauty and wellness brands face fast-changing consumer preferences, a crowded product market and fragmented data, which makes demand, pricing and recommendation decisions hard to ground in evidence.",
+    "solution": "Identify and combine public datasets and APIs into one analysis-ready view, then use exploratory analysis and hypothesis testing to support product, pricing and marketing decisions.",
+    "objectives": ["Identify credible public data sources for beauty and wellness", "Plan a documented, ethical data collection workflow", "Assess data quality and relevance before analysis", "Plan exploratory analysis and statistical tests", "Link findings to business decisions"],
+    "industry": ["Spans skincare, haircare, makeup, fragrance and wellness services", "Online reviews and social media strongly influence purchase decisions", "Ingredient transparency and clean-beauty preferences are rising themes", "Personalisation and recommendation are key competitive levers"]
+  },
+  "sources": [
+    {"id":1,"name":"Open Beauty Facts","category":"Product & Ingredients","format":"JSON API, CSV, MongoDB dump","access":"Open","frequency":"Continuous (community)","reliability":"Medium","url":"https://world.openbeautyfacts.org/data","pros":"Free, open licence, ingredient lists, bulk download","cons":"Crowd-sourced; uneven completeness"},
+    {"id":2,"name":"EU CosIng Database","category":"Ingredients & Regulation","format":"Web search, downloadable lists","access":"Open","frequency":"Periodic","reliability":"High","url":"https://ec.europa.eu/growth/tools-databases/cosing/","pros":"Official ingredient functions and restrictions","cons":"Not a sales or consumer dataset; limited API"},
+    {"id":3,"name":"FDA CAERS (Food & Cosmetic Adverse Events)","category":"Safety & Complaints","format":"Downloadable data files","access":"Open","frequency":"Quarterly-style updates","reliability":"High","url":"https://www.fda.gov/food/compliance-enforcement-food/cfsan-adverse-event-reporting-system-caers","pros":"Government source; safety signals by product type","cons":"Voluntary reports; under-reporting; US focus"},
+    {"id":4,"name":"Sephora Products and Skincare Reviews (Kaggle)","category":"Reviews & Ratings","format":"CSV","access":"Free account","frequency":"Static snapshot","reliability":"Medium","url":"https://www.kaggle.com/datasets/nadyinky/sephora-products-and-skincare-reviews","pros":"Ratings, reviews, product attributes, ready for EDA","cons":"Snapshot only; scraped data; check licence"},
+    {"id":5,"name":"Google Trends","category":"Search Interest Trends","format":"CSV export, unofficial libraries","access":"Open (rate limited)","frequency":"Near real-time","reliability":"Medium","url":"https://trends.google.com/trends/","pros":"Shows demand and seasonality for terms","cons":"Relative index, not absolute volume; sampling noise"},
+    {"id":6,"name":"Reddit API (r/SkincareAddiction etc.)","category":"Social Sentiment","format":"JSON API","access":"API key, terms apply","frequency":"Real-time","reliability":"Low-Medium","url":"https://www.reddit.com/dev/api/","pros":"Rich consumer opinions for sentiment analysis","cons":"Noisy; self-selected users; API terms limit use"},
+    {"id":7,"name":"US Census Retail Trade","category":"Market & Spending","format":"CSV, API","access":"Open","frequency":"Monthly / annual","reliability":"High","url":"https://www.census.gov/retail/index.html","pros":"Official retail sales time series","cons":"Broad categories; US only"},
+    {"id":8,"name":"WHO Global Health Observatory","category":"Wellness Context","format":"API, CSV","access":"Open","frequency":"Annual","reliability":"High","url":"https://www.who.int/data/gho","pros":"Authoritative wellness and health indicators","cons":"Country-level; indirect link to beauty purchasing"},
+    {"id":9,"name":"Data.gov","category":"Government Portal","format":"Mixed","access":"Open","frequency":"Varies","reliability":"High","url":"https://data.gov","pros":"Central search across US government datasets","cons":"Little beauty-specific data; quality varies by publisher"}
+  ],
+  "collection": {
+    "steps": ["Define variables needed per hypothesis","Shortlist sources and check licence and terms","Collect via download or API with logged date and version","Store raw files unchanged","Validate schema and basic quality","Clean and merge into analysis-ready tables","Document every decision"],
+    "methods": [{"m":"Bulk file download","f":"CSV / JSON","use":"Open Beauty Facts, Kaggle, CAERS, Census"},{"m":"REST API","f":"JSON","use":"Reddit, Open Beauty Facts, WHO"},{"m":"Manual export","f":"CSV","use":"Google Trends"}],
+    "ethics": ["Use only public, licensed or terms-compliant data","Collect no personal identifiers; anonymise usernames if text data is used","Respect API rate limits and terms of service","Cite every source and keep a collection log","Cosmetic insights only, not medical advice"]
+  },
+  "quality": [
+    {"source":"Open Beauty Facts","accuracy":"Medium","completeness":"Low","consistency":"Medium","validity":"Medium","reliability":"Medium","relevance":"High"},
+    {"source":"EU CosIng","accuracy":"High","completeness":"Medium","consistency":"High","validity":"High","reliability":"High","relevance":"Medium"},
+    {"source":"FDA CAERS","accuracy":"Medium","completeness":"Medium","consistency":"Medium","validity":"High","reliability":"High","relevance":"Medium"},
+    {"source":"Sephora (Kaggle)","accuracy":"Medium","completeness":"High","consistency":"High","validity":"Medium","reliability":"Medium","relevance":"High"},
+    {"source":"Google Trends","accuracy":"Medium","completeness":"High","consistency":"Medium","validity":"Medium","reliability":"Medium","relevance":"High"},
+    {"source":"Reddit API","accuracy":"Low","completeness":"Medium","consistency":"Low","validity":"Low","reliability":"Low","relevance":"Medium"},
+    {"source":"US Census Retail","accuracy":"High","completeness":"High","consistency":"High","validity":"High","reliability":"High","relevance":"Medium"}
+  ],
+  "qualityNote": "Ratings are the author's planning-stage judgement from source documentation, not measured results. Re-score after profiling the real downloaded data.",
+  "hypothesesStatus": "PLACEHOLDER",
+  "hypotheses": [
+    {"id":"H1","text":"[Placeholder] Replace with your Week 1 hypothesis about price and customer rating.","variables":["price","rating"],"test":"Pearson/Spearman correlation","decision":"Pricing strategy","status":"Planned"},
+    {"id":"H2","text":"[Placeholder] Replace with your Week 1 hypothesis about product category and demand.","variables":["category","units_sold"],"test":"One-way ANOVA / Kruskal-Wallis","decision":"Portfolio and inventory focus","status":"Planned"},
+    {"id":"H3","text":"[Placeholder] Replace with your Week 1 hypothesis about sales channel and customer segment.","variables":["channel","age_group"],"test":"Chi-square test of independence","decision":"Channel and campaign targeting","status":"Planned"}
+  ],
+  "cleaning": [
+    {"step":"Ingest raw files","detail":"Load CSV/JSON into tables; keep raw copies untouched"},
+    {"step":"Standardise schema","detail":"Consistent column names, data types, date formats, units and currency"},
+    {"step":"Handle missing values","detail":"Profile by column; impute (median/mode) or drop based on share missing"},
+    {"step":"Remove duplicates","detail":"Drop exact duplicates; resolve near-duplicates by key fields"},
+    {"step":"Treat outliers","detail":"IQR / z-score screening; keep with flag when plausible"},
+    {"step":"Normalise categories & text","detail":"Merge label variants; lowercase, tokenise review text"},
+    {"step":"Merge and feature engineering","detail":"Join sources on product/brand/date; derive price tiers and sentiment scores"},
+    {"step":"Validate and export","detail":"Re-check quality metrics; save analysis-ready dataset"}
+  ],
+  "insights": {
+    "expected": ["A documented, quality-scored inventory of usable public data","Evidence on which variables drive ratings and demand once real data is analysed","A repeatable pipeline from raw to analysis-ready data"],
+    "recommendations": ["Prioritise sources scoring High on relevance and completeness for first analysis","Use government sources to validate crowd-sourced data","Run planned tests on real data before drawing business conclusions","Replace the demonstration dataset with collected data when available"]
+  }
+}
